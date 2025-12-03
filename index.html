@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ipssa Mishra - Portfolio</title>
+    <!-- Tailwind CSS (Styling) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons (Icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom Styles for Scrollbar & Animations -->
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569; 
+        }
+
+        /* Fade Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+
+        /* Fallback Image Style (If local image is missing) */
+        img.fallback {
+            opacity: 0.8;
+            filter: grayscale(0.4);
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans selection:bg-cyan-500 selection:text-white">
+
+    <div class="flex flex-col lg:flex-row min-h-screen">
+        
+        <!-- ==============================================
+             LEFT SIDEBAR (Sticky on Desktop)
+        =============================================== -->
+        <aside class="lg:w-5/12 xl:w-1/3 lg:h-screen lg:sticky lg:top-0 bg-slate-900 border-r border-slate-800 p-8 lg:p-12 flex flex-col justify-between overflow-y-auto relative z-10">
+            
+            <!-- Background Grid Pattern -->
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+
+            <!-- Header / Intro -->
+            <div class="relative z-10">
+                <div class="mb-6 inline-flex items-center space-x-2 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full text-cyan-400 text-xs font-mono">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                    </span>
+                    <span>OPEN TO WORK</span>
+                </div>
+
+                <h1 class="text-5xl lg:text-6xl font-bold tracking-tight text-white mb-2" id="profile-name">Ipssa Mishra</h1>
+                <h2 class="text-lg lg:text-xl text-cyan-400 font-medium mb-6" id="profile-role">Computer Science Engineer</h2>
+
+                <p class="text-slate-400 leading-relaxed max-w-md mb-8 text-sm md:text-base border-l-2 border-slate-700 pl-4" id="profile-bio">
+                    <!-- Bio injected via JS -->
+                </p>
+
+                <!-- Intro Highlights -->
+                <div class="space-y-3 mb-8">
+                    <!-- Internship Trigger -->
+                    <div onclick="openModal('internship-modal')" class="flex items-center space-x-3 p-3 bg-slate-800/50 rounded-lg border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 transition-all cursor-pointer group">
+                        <i data-lucide="briefcase" class="text-yellow-400 group-hover:scale-110 transition-transform w-5 h-5"></i>
+                        <div class="flex-grow">
+                            <p class="text-xs text-slate-400">Internship (Click to View)</p>
+                            <p class="text-sm font-bold text-slate-200">ML Intern @ Process Cube</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="text-slate-600 group-hover:text-cyan-400 w-4 h-4"></i>
+                    </div>
+                    
+                    <!-- Certifications Trigger -->
+                    <div onclick="openModal('certifications-modal')" class="flex items-center space-x-3 p-3 bg-slate-800/50 rounded-lg border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 transition-all cursor-pointer group">
+                        <i data-lucide="shield-alert" class="text-green-400 group-hover:scale-110 transition-transform w-5 h-5"></i>
+                        <div class="flex-grow">
+                            <p class="text-xs text-slate-400">Certifications (Click to View)</p>
+                            <p class="text-sm font-bold text-slate-200">Cyber Security & NPTEL</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="text-slate-600 group-hover:text-cyan-400 w-4 h-4"></i>
+                    </div>
+
+                    <!-- Unique Strength Trigger -->
+                    <div onclick="openModal('creative-modal')" class="flex items-center space-x-3 p-3 bg-slate-800/50 rounded-lg border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 transition-all cursor-pointer group">
+                        <i data-lucide="palette" class="text-purple-400 group-hover:scale-110 transition-transform w-5 h-5"></i>
+                        <div class="flex-grow">
+                            <p class="text-xs text-slate-400">Unique Strength (Click to View)</p>
+                            <p class="text-sm font-bold text-slate-200">Creative Waste-to-Wealth</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="text-slate-600 group-hover:text-cyan-400 w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="flex gap-4 mb-8">
+                    <a href="#contact" class="px-6 py-3 bg-cyan-500 hover:bg-cyan-600 text-slate-900 font-bold rounded-lg transition-all flex items-center shadow-lg shadow-cyan-500/20">
+                        <i data-lucide="mail" class="w-4 h-4 mr-2"></i> Hire Me
+                    </a>
+                    <!-- RESUME DOWNLOAD LINK - UPDATED FILENAME -->
+                    <a href="resume.pdf.pdf" download="resume.pdf.pdf" class="px-6 py-3 border border-slate-700 hover:bg-slate-800 rounded-lg transition-all flex items-center text-slate-300 cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4 mr-2"></i> Download CV
+                    </a>
+                </div>
+            </div>
+
+            <!-- Navigation & Skills Summary -->
+            <div class="relative z-10 space-y-6">
+                <!-- Contact Info -->
+                <div class="space-y-3 text-sm text-slate-400" id="sidebar-contact">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- Socials -->
+                <div class="flex gap-4 pt-4 border-t border-slate-800">
+                    <a href="#" class="p-2 bg-slate-800 rounded-lg hover:text-cyan-400 hover:bg-slate-700 transition-all"><i data-lucide="github" class="w-5 h-5"></i></a>
+                    <a href="#" class="p-2 bg-slate-800 rounded-lg hover:text-cyan-400 hover:bg-slate-700 transition-all"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    <a href="#" class="p-2 bg-slate-800 rounded-lg hover:text-cyan-400 hover:bg-slate-700 transition-all"><i data-lucide="external-link" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ==============================================
+             RIGHT CONTENT (Scrollable)
+        =============================================== -->
+        <main class="lg:w-7/12 xl:w-2/3 p-6 lg:p-12 xl:p-16 space-y-24">
+            
+            <!-- About Section -->
+            <section id="about" class="space-y-6">
+                <div class="mb-12 text-center">
+                    <h3 class="text-3xl font-bold text-slate-100 inline-block relative">
+                      About Me
+                      <div class="absolute left-1/2 transform -translate-x-1/2 -bottom-3 w-12 h-1 bg-cyan-500 rounded-full"></div>
+                    </h3>
+                </div>
+                
+                <div class="space-y-4 text-slate-300 leading-relaxed text-lg text-center max-w-3xl mx-auto">
+                    <p>
+                        I am a pre-final year Computer Science student at <span class="text-slate-100 font-medium">GIET University</span>, driven by an insatiable curiosity for data and algorithms.
+                    </p>
+                    <p class="bg-slate-900/40 p-4 rounded-lg">
+                        My true passion lies in <span class="text-cyan-400 font-bold">Python Development</span>, <span class="text-cyan-400 font-bold">Artificial Intelligence</span>, and <span class="text-cyan-400 font-bold">Data Analytics</span>. I don't just write code; I strive to build intelligent systems that can learn, adapt, and solve complex real-world problems.
+                    </p>
+                    <p>
+                        Whether it's uncovering hidden patterns in datasets using <span class="text-slate-200">Pandas</span> or deploying predictive models using <span class="text-slate-200">Flask</span>, I love the entire lifecycle of data-driven development.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects">
+                <div class="mb-12 text-center">
+                    <h3 class="text-3xl font-bold text-slate-100 inline-block relative">
+                      Featured Projects
+                      <div class="absolute left-1/2 transform -translate-x-1/2 -bottom-3 w-12 h-1 bg-cyan-500 rounded-full"></div>
+                    </h3>
+                </div>
+
+                <div class="space-y-12" id="projects-container">
+                    <!-- Projects injected via JS -->
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills">
+                <div class="mb-12 text-center">
+                    <h3 class="text-3xl font-bold text-slate-100 inline-block relative">
+                      Technical Arsenal
+                      <div class="absolute left-1/2 transform -translate-x-1/2 -bottom-3 w-12 h-1 bg-cyan-500 rounded-full"></div>
+                    </h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="skills-container">
+                    <!-- Skills injected via JS -->
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="space-y-6">
+                <div class="mb-12 text-center">
+                    <h3 class="text-3xl font-bold text-slate-100 inline-block relative">
+                      Get in Touch
+                      <div class="absolute left-1/2 transform -translate-x-1/2 -bottom-3 w-12 h-1 bg-cyan-500 rounded-full"></div>
+                    </h3>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-slate-900/50 p-8 rounded-2xl border border-slate-800 hover:border-cyan-500/30 transition-all group">
+                        <i data-lucide="map-pin" class="text-cyan-400 mb-4 group-hover:scale-110 transition-transform w-8 h-8"></i>
+                        <h4 class="text-xl font-bold text-white mb-2">Address</h4>
+                        <p class="text-slate-400 leading-relaxed" id="contact-address">
+                            <!-- Address injected JS -->
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <a id="contact-phone-link" href="#" class="flex items-center p-4 bg-slate-900/50 rounded-xl border border-slate-800 hover:border-cyan-500/30 hover:bg-slate-800 transition-all">
+                            <i data-lucide="phone" class="text-green-400 mr-4 w-6 h-6"></i>
+                            <div>
+                                <p class="text-sm text-slate-500">Phone</p>
+                                <p class="text-lg font-bold text-white" id="contact-phone"></p>
+                            </div>
+                        </a>
+
+                        <a id="contact-email-link" href="#" class="flex items-center p-4 bg-slate-900/50 rounded-xl border border-slate-800 hover:border-cyan-500/30 hover:bg-slate-800 transition-all">
+                            <i data-lucide="mail" class="text-blue-400 mr-4 w-6 h-6"></i>
+                            <div>
+                                <p class="text-sm text-slate-500">Email</p>
+                                <p class="text-lg font-bold text-white" id="contact-email"></p>
+                            </div>
+                        </a>
+
+                        <a href="#" class="flex items-center p-4 bg-slate-900/50 rounded-xl border border-slate-800 hover:border-cyan-500/30 hover:bg-slate-800 transition-all">
+                            <i data-lucide="linkedin" class="text-cyan-400 mr-4 w-6 h-6"></i>
+                            <div>
+                                <p class="text-sm text-slate-500">LinkedIn</p>
+                                <p class="text-lg font-bold text-white">Connect with me</p>
+                            </div>
+                            <i data-lucide="external-link" class="ml-auto text-slate-600 w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="pt-20 pb-8 text-center text-slate-500 text-sm">
+                <p>Designed & Built by Ipssa Mishra</p>
+                <p class="mt-2 text-slate-600">© 2024 • HTML + Tailwind CSS + JS</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- ==============================================
+         MODALS CONTAINER
+    =============================================== -->
+    
+    <!-- 1. Internship Modal -->
+    <div id="internship-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md" onclick="closeModal('internship-modal')">
+        <div class="bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-700 shadow-2xl animate-in" onclick="event.stopPropagation()">
+            <!-- Header -->
+            <div class="flex justify-between items-center p-6 border-b border-slate-800 bg-slate-800/50 rounded-t-2xl">
+                <div class="flex items-center space-x-4">
+                    <div class="p-3 bg-yellow-500/10 rounded-xl text-yellow-500 border border-yellow-500/20">
+                        <i data-lucide="briefcase" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white" id="intern-company">Process Cube Technology</h3>
+                        <p class="text-slate-400 text-sm" id="intern-role">Machine Learning Intern</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('internship-modal')" class="p-2 hover:bg-slate-700 rounded-full text-slate-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <!-- Content -->
+            <div class="p-8">
+                <div class="mb-6">
+                    <h4 class="text-slate-200 font-semibold mb-2">Description</h4>
+                    <p class="text-slate-400 leading-relaxed text-sm" id="intern-desc"></p>
+                </div>
+                <div>
+                    <h4 class="text-cyan-400 font-bold uppercase tracking-wider text-sm mb-4 flex items-center">
+                        <i data-lucide="award" class="mr-2 w-4 h-4"></i> Key Learning Points
+                    </h4>
+                    <div class="space-y-3" id="intern-learnings">
+                        <!-- Items injected via JS -->
+                    </div>
+                </div>
+            </div>
+            <!-- Footer -->
+            <div class="p-4 border-t border-slate-800 bg-slate-900 rounded-b-2xl flex justify-end">
+                <button onclick="closeModal('internship-modal')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-sm transition-colors">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Certifications Modal -->
+    <div id="certifications-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md" onclick="closeModal('certifications-modal')">
+        <div class="bg-slate-900 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-700 shadow-2xl animate-in" onclick="event.stopPropagation()">
+            <!-- Header -->
+            <div class="sticky top-0 z-10 flex justify-between items-center p-6 border-b border-slate-800 bg-slate-900/95 backdrop-blur rounded-t-2xl">
+                <div class="flex items-center space-x-4">
+                    <div class="p-3 bg-green-500/10 rounded-xl text-green-500 border border-green-500/20">
+                        <i data-lucide="file-badge" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Certifications & Achievements</h3>
+                        <p class="text-slate-400 text-sm">Professional Development</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('certifications-modal')" class="p-2 hover:bg-slate-700 rounded-full text-slate-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <!-- Content -->
+            <div class="p-8 space-y-8" id="certifications-list">
+                <!-- Cert items injected via JS -->
+            </div>
+            <!-- Footer -->
+            <div class="p-4 border-t border-slate-800 bg-slate-900 rounded-b-2xl flex justify-end">
+                <button onclick="closeModal('certifications-modal')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-sm transition-colors">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Creative Works Modal -->
+    <div id="creative-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md" onclick="closeModal('creative-modal')">
+        <div class="bg-slate-900 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-700 shadow-2xl animate-in" onclick="event.stopPropagation()">
+            <!-- Header -->
+            <div class="sticky top-0 z-10 flex justify-between items-center p-6 border-b border-slate-800 bg-slate-900/95 backdrop-blur rounded-t-2xl">
+                <div class="flex items-center space-x-4">
+                    <div class="p-3 bg-purple-500/10 rounded-xl text-purple-500 border border-purple-500/20">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Creative Portfolio: Waste to Wealth</h3>
+                        <p class="text-slate-400 text-sm">Upcycling & Artistic Expression</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('creative-modal')" class="p-2 hover:bg-slate-700 rounded-full text-slate-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <!-- Content -->
+            <div class="p-8 grid md:grid-cols-3 gap-6" id="creative-list">
+                <!-- Creative works injected via JS -->
+            </div>
+            <!-- Footer -->
+            <div class="p-4 border-t border-slate-800 bg-slate-900 rounded-b-2xl flex justify-end">
+                <button onclick="closeModal('creative-modal')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-sm transition-colors">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Project Details Modal -->
+    <div id="project-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md" onclick="closeModal('project-modal')">
+        <div class="bg-slate-900 w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-700 shadow-2xl animate-in" onclick="event.stopPropagation()">
+            <!-- Modal Image Banner -->
+            <div class="h-48 md:h-64 relative bg-slate-800">
+                <img id="proj-banner-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+                
+                <button onclick="closeModal('project-modal')" class="absolute top-6 right-6 p-2 bg-black/50 hover:bg-black/70 rounded-full text-white backdrop-blur transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+
+                <div class="absolute bottom-6 left-6 md:left-10 flex items-end gap-4">
+                    <div class="p-3 bg-slate-800/90 backdrop-blur rounded-xl text-cyan-400 border border-slate-700 shadow-xl" id="proj-icon-container">
+                        <!-- Icon injected -->
+                    </div>
+                    <div class="mb-1">
+                        <h3 class="text-2xl md:text-3xl font-bold text-white shadow-black drop-shadow-lg" id="proj-title"></h3>
+                        <span class="text-cyan-400 font-mono text-sm bg-slate-900/50 px-2 py-1 rounded" id="proj-category"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 md:p-10 space-y-10">
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="md:col-span-2 space-y-6">
+                        <div>
+                            <h4 class="flex items-center text-sm font-bold text-cyan-400 uppercase tracking-wider mb-3">
+                                <span class="w-8 h-px bg-cyan-400 mr-3"></span> Problem Statement
+                            </h4>
+                            <p class="text-slate-300 leading-relaxed text-base" id="proj-problem"></p>
+                        </div>
+                        <div>
+                            <h4 class="flex items-center text-sm font-bold text-cyan-400 uppercase tracking-wider mb-3">
+                                <span class="w-8 h-px bg-cyan-400 mr-3"></span> The Solution
+                            </h4>
+                            <p class="text-slate-300 leading-relaxed text-base" id="proj-approach"></p>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar in Modal -->
+                    <div class="space-y-6">
+                        <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+                            <h5 class="font-bold text-white mb-4 flex items-center">
+                                <i data-lucide="award" class="mr-2 text-yellow-500 w-4 h-4"></i> Objective
+                            </h5>
+                            <p class="text-sm text-slate-400 leading-relaxed" id="proj-objective"></p>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-white mb-3 text-sm">Tech Stack</h5>
+                            <div class="flex flex-wrap gap-2" id="proj-tech"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Grid -->
+                <div class="grid md:grid-cols-2 gap-6 pt-6 border-t border-slate-800">
+                    <div class="bg-gradient-to-br from-slate-800/50 to-transparent p-6 rounded-xl border-l-2 border-green-500">
+                        <h4 class="font-bold text-green-400 mb-4 flex items-center">Advantages</h4>
+                        <ul class="space-y-3" id="proj-advantages"></ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-slate-800/50 to-transparent p-6 rounded-xl border-l-2 border-red-500">
+                        <h4 class="font-bold text-red-400 mb-4 flex items-center">Challenges & Limitations</h4>
+                        <ul class="space-y-3" id="proj-challenges"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==============================================
+         JAVASCRIPT
+    =============================================== -->
+    <script>
+        // --- DATA ---
+        const personalInfo = {
+            name: "Ipssa Mishra",
+            role: "Computer Science Engineer",
+            bio: "I am a high-achieving B.Tech GIETU Final Year Student (8.30 CGPA) with a laser focus on Python Development, Artificial Intelligence, and Data Analytics. I blend strong analytical skills with creative problem-solving to build intelligent systems that turn complex data into actionable insights.",
+            email: "ipsa.10020@gmail.com",
+            phone: "+91-7847827325",
+            location: "Gunupur, Odisha",
+            address: "Champeswar, Gopalpur, Cuttack, Odisha",
+            education: [
+                { degree: "B. Tech (CSE)", year: "2022-26", institute: "GIET University", score: "8.30 CGPA" },
+                { degree: "+2 Science", year: "2022", institute: "Kanpur Anchalik Higher Secondary", score: "75.5%" }, // UPDATED SCORE
+            ],
+            internship: {
+                company: "Process Cube Technology",
+                role: "Machine Learning Intern",
+                description: "Worked on real-world Machine Learning problems, specifically focusing on agricultural disease detection using Deep Learning.",
+                keyLearnings: [
+                    "Mastered Data Preprocessing & Cleaning techniques using Pandas & NumPy.",
+                    "Built and trained Convolutional Neural Networks (CNN) for image classification.",
+                    "Developed end-to-end ML pipelines: form data collection to model deployment.",
+                    "Integrated Python (Flask) backends with HTML/CSS frontends.",
+                    "Gained practical experience in Feature Engineering and Model Evaluation metrics."
+                ]
+            },
+            creativeWorks: [
+                {
+                    title: "Eco-Friendly Desk Organizer",
+                    desc: "A sustainable pen holder handcrafted entirely from rolled waste paper and recycled cardboard.",
+                    image: "img1.jpeg" // Desk Organizer
+                },
+                {
+                    title: "Rustic Miniature Hut",
+                    desc: "Detailed architectural model constructed using only discarded cardboard boxes and dried natural twigs.",
+                    image: "img2.jpeg" // Hut
+                },
+                {
+                    title: "Stone Character Art",
+                    desc: "Expressive tribal art painted on natural river stones, transforming raw nature into cultural artifacts.",
+                    image: "img3.jpeg" // Stone Art
+                }
+            ],
+            certifications: [
+                {
+                    title: "Hedera Hashgraph Developer",
+                    year: "2024",
+                    keyLearnings: [
+                        "Mastered Distributed Ledger Technology (DLT) beyond traditional Blockchains.",
+                        "Built decentralized applications (dApps) using the Hedera Consensus Service.",
+                        "Implemented Smart Contracts using Solidity on the Hedera network.",
+                        "Understood the Gossip-about-Gossip protocol and Virtual Voting mechanisms."
+                    ]
+                },
+                {
+                    title: "Introduction to Gen AI",
+                    year: "2024",
+                    keyLearnings: [
+                        "Understood the fundamentals of Large Language Models (LLMs) and Transformer architecture.",
+                        "Explored Google Cloud's Vertex AI and Generative AI Studio for model deployment.",
+                        "Learned best practices for Prompt Engineering and fine-tuning pre-trained models.",
+                        "Studied Responsible AI practices and ethical considerations in AI development."
+                    ]
+                },
+                {
+                    title: "Data Analytics Job Simulation",
+                    year: "2024",
+                    keyLearnings: [
+                        "Analyzed large datasets to uncover actionable business insights for client scenarios.",
+                        "Created interactive dashboards (Tableau/Power BI) to visualize complex trends.",
+                        "Performed rigorous data cleaning and quality assessment on raw business data.",
+                        "Communicated technical data findings to non-technical stakeholders effectively."
+                    ]
+                },
+                {
+                    title: "Cyber Security Certification",
+                    year: "2022-23",
+                    keyLearnings: [
+                        "Understood core concepts of Network Security and OSI Model layers.",
+                        "Learned Vulnerability Assessment and Penetration Testing (VAPT) basics.",
+                        "Gained hands-on experience with Cryptography (Encryption/Decryption).",
+                        "Analyzed common threat vectors like Phishing, DDoS, and SQL Injection."
+                    ]
+                },
+                {
+                    title: "Web Development Certification",
+                    year: "2024",
+                    keyLearnings: [
+                        "Mastered responsive web design using HTML5, CSS3, and Bootstrap.",
+                        "Developed dynamic user interfaces using JavaScript (ES6+).",
+                        "Learned backend integration basics and REST API consumption.",
+                        "Practiced version control and collaborative development using Git."
+                    ]
+                },
+                {
+                    title: "NPTEL Certification",
+                    year: "2024",
+                    keyLearnings: [
+                        "Strengthened theoretical foundations in Advanced Computer Science topics.",
+                        "Solved complex algorithmic problems improving analytical thinking.",
+                        "Demonstrated self-discipline and continuous learning capabilities."
+                    ]
+                }
+            ],
+            skills: {
+                languages: ["Python", "C", "SQL", "JavaScript", "HTML/CSS"],
+                tools: ["Power BI", "Excel", "TensorFlow", "Flask", "React", "Git"],
+                domains: ["Machine Learning", "Data Analytics", "Web Development", "Cyber Security"]
+            }
+        };
+
+        const projects = [
+            {
+                id: 1,
+                title: "Network Threat Detection with XAI",
+                category: "Cyber Security & AI",
+                image: "project1.jpeg",
+                icon: "shield-alert",
+                iconColor: "text-cyan-400",
+                shortDesc: "Intrusion detection system using Explainable AI for transparent threat classification.",
+                details: {
+                    problem: "Traditional Intrusion Detection Systems (IDS) often suffer from high false-positive rates and operate as 'black boxes,' making it difficult for security analysts to trust and understand why a specific network activity was flagged as malicious.",
+                    approach: "Implemented a Deep Learning model (CNN-LSTM) to classify network traffic patterns. Integrated SHAP (SHapley Additive exPlanations) and LIME to interpret the model's decisions, providing a feature importance map for every detected threat.",
+                    objective: "To build a robust, high-accuracy threat detection system that not only identifies attacks (DoS, Probe, U2R) but also explains the 'why' behind the detection to human operators.",
+                    advantage: [
+                        "High accuracy in detecting zero-day attacks.",
+                        "Transparent decision-making process builds trust.",
+                        "Real-time traffic analysis capability."
+                    ],
+                    disadvantage: [
+                        "High computational cost for real-time explanation generation.",
+                        "Requires large, balanced datasets for training."
+                    ],
+                    technologies: ["Python", "TensorFlow/Keras", "SHAP/LIME", "Scikit-learn", "Pandas", "NSL-KDD Dataset"]
+                }
+            },
+            {
+                id: 2,
+                title: "Potato Leaf Disease Detection",
+                category: "Machine Learning",
+                image: "project2.jpeg",
+                icon: "leaf",
+                iconColor: "text-green-500",
+                shortDesc: "AI-powered agricultural tool to detect early blight and late blight in potato plants.",
+                details: {
+                    problem: "Potato leaf diseases like Early Blight and Late Blight can devastate crop yields. Early detection is difficult for farmers without expert knowledge, and manual inspection is time-consuming and prone to error.",
+                    approach: "Developed a Convolutional Neural Network (CNN) model trained on the PlantVillage dataset. The model analyzes uploaded leaf images and classifies them into healthy or diseased categories with confidence scores.",
+                    objective: "To provide an accessible, low-cost tool for farmers to identify crop diseases early, allowing for timely intervention and reduced crop loss.",
+                    advantage: [
+                        "Non-invasive and rapid diagnosis.",
+                        "Accessible via simple web interface.",
+                        "Reduces reliance on agricultural experts in remote areas."
+                    ],
+                    disadvantage: [
+                        "Accuracy depends heavily on image quality and lighting.",
+                        "Limited to specific diseases trained in the model."
+                    ],
+                    technologies: ["Python", "TensorFlow", "Flask", "HTML", "CSS", "NumPy"]
+                }
+            },
+            {
+                id: 3,
+                title: "Travel & Tourism Platform",
+                category: "Web Development",
+                image: "project3.jpeg",
+                icon: "globe",
+                iconColor: "text-blue-400",
+                shortDesc: "Comprehensive booking platform for exploring destinations and managing itineraries.",
+                details: {
+                    problem: "Travelers often face fragmented information when planning trips, needing to visit multiple sites for hotels, attractions, and packages. This causes confusion and planning fatigue.",
+                    approach: "Built a unified responsive web application that aggregates tourist destinations, hotel bookings, and travel packages. Implemented a user-friendly interface for browsing locations and reading travel tips.",
+                    objective: "To simplify the travel planning process by providing a one-stop solution for discovery, booking, and itinerary management.",
+                    advantage: [
+                        "Centralized information saves user time.",
+                        "Visually appealing gallery inspires travel.",
+                        "Direct booking capabilities."
+                    ],
+                    disadvantage: [
+                        "Requires constant updates for pricing and availability.",
+                        "Competition with established giants (e.g., Booking.com)."
+                    ],
+                    technologies: ["HTML5", "CSS3", "JavaScript", "Bootstrap", "MySQL"]
+                }
+            },
+            {
+                id: 4,
+                title: "Online Food Ordering System",
+                category: "Web Development",
+                image: "project4.jpeg",
+                icon: "utensils",
+                iconColor: "text-orange-400",
+                shortDesc: "A seamless food delivery application connecting local restaurants with hungry customers.",
+                details: {
+                    problem: "Local restaurants struggle to reach a wider audience without expensive third-party aggregators, while customers want a convenient way to order food without making phone calls.",
+                    approach: "Designed a multi-vendor platform with three interfaces: Customer (browsing & ordering), Restaurant (menu & order management), and Admin (system oversight). Included a cart system and order tracking.",
+                    objective: "To digitize the food ordering process for local businesses, improving efficiency and customer satisfaction.",
+                    advantage: [
+                        "Real-time menu updates.",
+                        "Digital order tracking reduces anxiety.",
+                        "Order history for quick re-ordering."
+                    ],
+                    disadvantage: [
+                        "Logistics of delivery management is complex.",
+                        "Handling high traffic during peak hours requires robust backend."
+                    ],
+                    technologies: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"]
+                }
+            },
+            {
+                id: 5,
+                title: "E-Commerce Application",
+                category: "Web Development",
+                image: "project5.jpeg",
+                icon: "shopping-cart",
+                iconColor: "text-purple-400",
+                shortDesc: "Full-featured online shopping platform with cart management and admin dashboard.",
+                details: {
+                    problem: "Physical retail stores are limited by geography and operating hours. Businesses need a way to sell products 24/7 to a global audience with minimal overhead.",
+                    approach: "Developed a dynamic e-commerce site allowing users to browse categories (Electronics, Fashion, etc.), add to cart, and simulate payments. The admin panel allows for CRUD operations on the product inventory.",
+                    objective: "To create a scalable online marketplace that offers a secure and smooth shopping experience for users and easy management for store owners.",
+                    advantage: [
+                        "Global reach for products.",
+                        "Automated inventory management.",
+                        "User behavior tracking for better recommendations."
+                    ],
+                    disadvantage: [
+                        "Security risks regarding payment data.",
+                        "User trust is hard to build initially."
+                    ],
+                    technologies: ["HTML", "CSS", "JavaScript", "PHP/Node.js", "SQL Database"]
+                }
+            }
+        ];
+
+        // --- IMAGE FALLBACK HANDLER ---
+        function handleImageError(e) {
+            e.target.onerror = null; // Prevent infinite loop
+            // High-quality abstract tech fallback image
+            e.target.src = "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800";
+            e.target.classList.add("fallback");
+        }
+
+        // --- RENDER FUNCTIONS ---
+
+        function renderPersonalInfo() {
+            document.getElementById('profile-bio').innerText = personalInfo.bio;
+            
+            // Sidebar Contact
+            const contactContainer = document.getElementById('sidebar-contact');
+            contactContainer.innerHTML = `
+                <div class="flex items-center hover:text-cyan-400 transition-colors cursor-pointer group">
+                    <i data-lucide="mail" class="w-4 h-4 mr-3 text-slate-500 group-hover:text-cyan-400"></i> ${personalInfo.email}
+                </div>
+                <div class="flex items-center hover:text-cyan-400 transition-colors cursor-pointer group">
+                    <i data-lucide="phone" class="w-4 h-4 mr-3 text-slate-500 group-hover:text-cyan-400"></i> ${personalInfo.phone}
+                </div>
+                <div class="flex items-center hover:text-cyan-400 transition-colors cursor-pointer group">
+                    <i data-lucide="map-pin" class="w-4 h-4 mr-3 text-slate-500 group-hover:text-cyan-400"></i> ${personalInfo.location}
+                </div>
+            `;
+
+            // Internship Details
+            document.getElementById('intern-desc').innerText = personalInfo.internship.description;
+            const internLearnings = document.getElementById('intern-learnings');
+            internLearnings.innerHTML = personalInfo.internship.keyLearnings.map((point, index) => `
+                <div class="flex items-start p-3 bg-slate-800/40 rounded-lg border border-slate-800">
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xs font-bold mr-3 border border-cyan-500/20">${index + 1}</span>
+                    <p class="text-slate-300 text-sm">${point}</p>
+                </div>
+            `).join('');
+
+            // Creative Works
+            const creativeList = document.getElementById('creative-list');
+            creativeList.innerHTML = personalInfo.creativeWorks.map(work => `
+                <div class="group bg-slate-800/30 rounded-xl border border-slate-800 overflow-hidden hover:border-purple-500/40 transition-colors">
+                    <div class="h-48 overflow-hidden relative">
+                      <img src="${work.image}" onerror="handleImageError(event)" alt="${work.title}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                      <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors"></div>
+                    </div>
+                    <div class="p-5">
+                       <h4 class="font-bold text-white mb-2 text-lg">${work.title}</h4>
+                       <p class="text-sm text-slate-400 leading-relaxed">${work.desc}</p>
+                    </div>
+                 </div>
+            `).join('');
+
+            // Certifications
+            const certList = document.getElementById('certifications-list');
+            certList.innerHTML = personalInfo.certifications.map(cert => `
+                <div class="bg-slate-800/30 rounded-xl border border-slate-800 overflow-hidden">
+                    <div class="p-4 bg-slate-800/50 border-b border-slate-700 flex justify-between items-center">
+                       <h4 class="font-bold text-white flex items-center">
+                         <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                         ${cert.title}
+                       </h4>
+                       <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2 py-1 rounded">${cert.year}</span>
+                    </div>
+                    <div class="p-5">
+                       <p class="text-xs text-slate-400 mb-3 uppercase tracking-wide font-bold">Key Learning Points:</p>
+                       <ul class="space-y-2">
+                         ${cert.keyLearnings.map(l => `
+                           <li class="flex items-start text-sm text-slate-300">
+                              <i data-lucide="chevron-right" class="mr-2 mt-1 text-slate-500 flex-shrink-0 w-4 h-4"></i> ${l}
+                           </li>
+                         `).join('')}
+                       </ul>
+                    </div>
+                 </div>
+            `).join('');
+
+            // Contact Section
+            document.getElementById('contact-address').innerText = personalInfo.address;
+            document.getElementById('contact-phone').innerText = personalInfo.phone;
+            document.getElementById('contact-phone-link').href = `tel:${personalInfo.phone}`;
+            document.getElementById('contact-email').innerText = personalInfo.email;
+            document.getElementById('contact-email-link').href = `mailto:${personalInfo.email}`;
+        }
+
+        function renderProjects() {
+            const container = document.getElementById('projects-container');
+            container.innerHTML = projects.map(project => `
+                <div class="group relative bg-slate-900/40 rounded-2xl border border-slate-800 hover:border-cyan-500/30 transition-all duration-300 overflow-hidden cursor-pointer" onclick="openProjectModal(${project.id})">
+                    <div class="h-56 overflow-hidden relative bg-slate-800">
+                        <div class="absolute inset-0 bg-slate-900/20 group-hover:bg-transparent transition-colors z-10"></div>
+                        <img src="${project.image}" onerror="handleImageError(event)" alt="${project.title}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 block">
+                        <div class="absolute top-4 right-4 z-20 bg-slate-900/80 backdrop-blur px-3 py-1 rounded-full text-xs font-mono text-cyan-400 border border-slate-700">
+                            ${project.category}
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
+                            <div class="flex items-center gap-4">
+                                <div class="p-3 bg-slate-800 rounded-xl group-hover:bg-cyan-500/10 group-hover:text-cyan-400 transition-colors">
+                                    <i data-lucide="${project.icon}" class="${project.iconColor} w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-slate-100 group-hover:text-cyan-400 transition-colors">${project.title}</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 mb-6 leading-relaxed">${project.shortDesc}</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            ${project.details.technologies.slice(0, 4).map(tech => 
+                                `<span class="text-xs font-mono px-2 py-1 bg-slate-900 border border-slate-700 rounded text-slate-400">${tech}</span>`
+                            ).join('')}
+                            ${project.details.technologies.length > 4 ? 
+                                `<span class="text-xs font-mono px-2 py-1 bg-slate-900 border border-slate-700 rounded text-slate-500">+${project.details.technologies.length - 4}</span>` : ''}
+                        </div>
+                        <div class="flex items-center text-sm font-bold text-cyan-400 group-hover:translate-x-2 transition-transform">
+                            View Case Study <i data-lucide="chevron-right" class="ml-1 w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderSkills() {
+            const container = document.getElementById('skills-container');
+            const skillsData = [
+                { title: 'Languages', icon: 'code', color: 'text-cyan-400', list: personalInfo.skills.languages },
+                { title: 'Tools & Frameworks', icon: 'brain-circuit', color: 'text-purple-400', list: personalInfo.skills.tools },
+                { title: 'Domains', icon: 'bar-chart-3', color: 'text-green-400', list: personalInfo.skills.domains }
+            ];
+
+            container.innerHTML = skillsData.map(skill => `
+                <div class="p-6 bg-slate-900 rounded-xl border border-slate-800 hover:-translate-y-1 transition-transform">
+                    <i data-lucide="${skill.icon}" class="${skill.color} mb-4 w-6 h-6"></i>
+                    <h4 class="font-bold mb-4">${skill.title}</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        ${skill.list.map(s => `<li class="flex items-center"><span class="w-1.5 h-1.5 bg-slate-600 rounded-full mr-2"></span>${s}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+        }
+
+        // --- MODAL LOGIC ---
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function openProjectModal(id) {
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+
+            // Set image with fallback logic manually attached to the new element
+            const bannerImg = document.getElementById('proj-banner-img');
+            bannerImg.src = project.image;
+            bannerImg.onerror = function(e) { handleImageError(e); };
+            
+            // If previous error left a 'fallback' class, remove it for new image attempt
+            bannerImg.classList.remove('fallback'); 
+
+            document.getElementById('proj-icon-container').innerHTML = `<i data-lucide="${project.icon}" class="${project.iconColor} w-6 h-6"></i>`;
+            document.getElementById('proj-title').innerText = project.title;
+            document.getElementById('proj-category').innerText = project.category;
+            
+            document.getElementById('proj-problem').innerText = project.details.problem;
+            document.getElementById('proj-approach').innerText = project.details.approach;
+            document.getElementById('proj-objective').innerText = project.details.objective;
+
+            document.getElementById('proj-tech').innerHTML = project.details.technologies.map(tech => 
+                `<span class="px-3 py-1 bg-slate-800 text-cyan-400 border border-slate-700 rounded-md text-xs font-mono">${tech}</span>`
+            ).join('');
+
+            document.getElementById('proj-advantages').innerHTML = project.details.advantage.map(item => `
+                <li class="text-sm text-slate-300 flex items-start">
+                    <span class="mr-3 mt-1.5 w-1.5 h-1.5 bg-green-500 rounded-full flex-shrink-0"></span> ${item}
+                </li>
+            `).join('');
+
+            document.getElementById('proj-challenges').innerHTML = project.details.disadvantage.map(item => `
+                <li class="text-sm text-slate-300 flex items-start">
+                    <span class="mr-3 mt-1.5 w-1.5 h-1.5 bg-red-500 rounded-full flex-shrink-0"></span> ${item}
+                </li>
+            `).join('');
+
+            openModal('project-modal');
+            lucide.createIcons(); // Re-render icons inside modal if needed
+        }
+
+        // --- INITIALIZATION ---
+        window.onload = function() {
+            renderPersonalInfo();
+            renderProjects();
+            renderSkills();
+            lucide.createIcons();
+        };
+
+    </script>
+</body>
+</html>
